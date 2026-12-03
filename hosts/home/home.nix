@@ -96,6 +96,7 @@
       datamile
       syncthing
       syncthing-web-app
+      qbittorrent
 
       chromium-instances
       chromium-isp
