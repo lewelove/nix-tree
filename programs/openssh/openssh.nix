@@ -12,8 +12,6 @@
       };
     };
 
-    users.users.${id.user}.openssh.authorizedKeys.keys = [
-      id.sshKey
-    ];
+    users.users.${id.user}.openssh.authorizedKeys.keys = id.sshKeys;
   };
 }

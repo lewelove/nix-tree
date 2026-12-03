@@ -46,9 +46,7 @@
       ];
       shell = pkgs.fish;
       autoSubUidGidRange = true;
-      openssh.authorizedKeys.keys = [
-        id.sshKey
-      ];
+      openssh.authorizedKeys.keys = id.sshKeys;
     };
 
     services.getty.autologinUser = id.user;

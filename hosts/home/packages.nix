@@ -11,6 +11,7 @@
         HostName = "127.0.0.1";
         Port = 2223;
         User = id.user;
+        IdentityFile = "~/.ssh/id_mldsa44_ed25519";
       };
     };
   };
