@@ -75,5 +75,6 @@
     nix-output-monitor
 
     love
+    libreoffice
   ];
 }
