@@ -71,6 +71,7 @@
       alacritty
       superfile
       photocraft
+      figcraft
       mpc
 
       foot
