@@ -48,6 +48,7 @@
       diff-name
       diff-review
       diff-branch
+      diff-to
 
       home-manager
       secrets
