@@ -235,11 +235,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1793611724,
-        "narHash": "sha256-/7hspJLHZKytwTb+EnDB6/a1RejJCZlyE4pPaJS2O2Y=",
+        "lastModified": 1796394298,
+        "narHash": "sha256-yXoxcoFVeFYuWd+L++aJvo0CKcdMyAN1h1HrrLrEB6I=",
         "owner": "lewelove",
         "repo": "ungoogled-flake",
-        "rev": "7b16ed5e198698954663b24b59a13de7f0f95b78",
+        "rev": "a00f1df2f4933dead021661cb2abfece2dc13642",
         "type": "github"
       },
       "original": {

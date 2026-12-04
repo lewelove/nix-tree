@@ -1,24 +1,17 @@
 { ... }:
 
 {
-  flake.lib.ublockOrigin = { pkgs, lib, settings ? import ./_settings.nix }: let
+  flake.lib.ublockOrigin = { pkgs, lib, filters, settings ? import ./_settings.nix }: let
     version = "1.75.0";
 
     extensionPath = "share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}";
 
     inherit (settings) filterLists adminSettings;
 
-    userFilters =
-      if builtins.isList settings.userFilters then
-        settings.userFilters
-      else
-        lib.filter (line: line != "") (lib.splitString "\n" settings.userFilters);
-
     managedSettings = {
       adminSettings = builtins.toJSON adminSettings;
       toOverwrite = {
-        filters = userFilters;
-        inherit filterLists;
+        inherit filters filterLists;
       };
     };
 
