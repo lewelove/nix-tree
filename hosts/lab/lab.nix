@@ -22,7 +22,6 @@
       home-manager
       secrets
 
-      openssh
       v2raya
 
       nfs
