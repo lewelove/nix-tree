@@ -43,8 +43,9 @@
         "##.search-entry-container-title"
         "##.ng-star-inserted.chat-hallucinations-disclaimer"
         "##.ng-star-inserted.banner-container"
-        "##.upgrade-card-wrapper"
         "##.ng-star-inserted.promo-card-wrapper"
+        "##.upgrade-card-wrapper"
+        "##ms-upgrade-options-callout.ng-star-inserted"
       ];
       "deepwiki.com" = [
         "##.md\\:right-0.md\\:left-0.md\\:bottom-4.mt-2.right-2.left-2.bottom-2.fixed.pointer-events-none"
