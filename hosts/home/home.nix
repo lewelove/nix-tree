@@ -101,6 +101,7 @@
 
       chromium-instances
       chromium-isp
+      chromium-remote
       steam
       steam-isp
 
