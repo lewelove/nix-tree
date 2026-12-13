@@ -99,9 +99,12 @@
       syncthing-web-app
       qbittorrent
 
-      chromium-instances
+      chromium
+      chromium-default
+      chromium-lan
       chromium-isp
       chromium-remote
+      chromium-resident
       steam
       steam-isp
 

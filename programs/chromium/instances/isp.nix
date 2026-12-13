@@ -1,6 +1,8 @@
 { ... }:
 
 {
+  # A browser inside the ISP network namespace, so its traffic leaves through
+  # the other gateway. The launcher exists only for this instance.
   flake.nixosModules.chromium-isp =
     { pkgs, config, ... }:
     let

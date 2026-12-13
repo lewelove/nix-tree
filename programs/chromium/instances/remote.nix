@@ -17,7 +17,7 @@
       # so a bare package is all the option needs.
       ai-studio-export = pkgs.runCommand "ai-studio-export-1.0" { } ''
         mkdir -p $out
-        cp -r ${./ai-studio-export}/. $out/
+        cp -r ${../extensions/ai-studio-export}/. $out/
         ${pkgs.jq}/bin/jq -e . $out/manifest.json > /dev/null
       '';
     in

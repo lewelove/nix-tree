@@ -6,6 +6,7 @@
     specialArgs = { inherit inputs self; };
     modules = [
       inputs.disko.nixosModules.disko
+      inputs.ungoogled.nixosModules.default
 
       ./system.nix
       ./network.nix
@@ -23,6 +24,8 @@
 
       # Desktop
       cinnamon
+      chromium
+      chromium-default
       alacritty
       nvim-gui
       zen-browser
