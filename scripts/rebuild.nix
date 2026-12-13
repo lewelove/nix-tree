@@ -13,7 +13,7 @@
 
       mkRebuild = name: action: done: pkgs.writeShellApplication {
         inherit name;
-        runtimeInputs = with pkgs; [ nh coreutils gum ];
+        runtimeInputs = with pkgs; [ nh coreutils findutils gum ];
         text = ''
           r() { gum style --foreground 1 "$*"; }
           g() { gum style --foreground 2 "$*"; }
@@ -38,8 +38,12 @@
 
           TARGET_HOST="''${1:-$(hostname)}"
 
-          if [ ! -d "${id.repoPath}/hosts/$TARGET_HOST" ]; then
-            echo "$(r "[!] ")" "Error: Host directory ${id.repoPath}/hosts/$TARGET_HOST does not exist in ${id.repoPath}"
+          # Host dirs may be nested (hosts/people/blr), so the flake attribute
+          # name and the directory name are matched anywhere under hosts/.
+          HOST_DIR=$(find "${id.repoPath}/hosts" -mindepth 1 -maxdepth 4 -type d -name "$TARGET_HOST" -print -quit)
+
+          if [ -z "$HOST_DIR" ]; then
+            echo "$(r "[!] ")" "Error: Host directory for $TARGET_HOST does not exist under ${id.repoPath}/hosts"
             exit 1
           fi
 

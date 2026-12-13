@@ -5,7 +5,7 @@
     let
       nt = pkgs.writeShellApplication {
         name = "nt";
-        runtimeInputs = with pkgs; [ nh coreutils gum ];
+        runtimeInputs = with pkgs; [ nh coreutils findutils gum ];
         text = ''
           rb() { gum style --foreground 1 --bold "$*"; }
           gb() { gum style --foreground 2 --bold "$*"; }
@@ -29,9 +29,10 @@
           fi
 
           cd "$REPO_DIR" || exit 1
-          TARGET_PATH="$REPO_DIR/hosts/$TARGET_HOST"
+          # Host dirs may be nested (hosts/people/blr).
+          TARGET_PATH=$(find "$REPO_DIR/hosts" -mindepth 1 -maxdepth 4 -type d -name "$TARGET_HOST" -print -quit)
 
-          if [ ! -d "$TARGET_PATH" ]; then
+          if [ -z "$TARGET_PATH" ]; then
             echo "$(r "[!] ")" "Error: Host directory $(b "$TARGET_HOST") does not exist in $REPO_DIR/hosts"
             exit 1
           fi
