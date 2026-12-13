@@ -5,7 +5,7 @@
 
   i18n = {
     defaultLocale = lib.mkForce "en_US.UTF-8";
-    extraLocales = [ "ru_RU.UTF-8" ];
+    extraLocales = [ "ru_RU.UTF-8/UTF-8" ];
   };
 
   # US and RU layouts, toggled with Alt+Shift. Wayland Cinnamon reads its own
