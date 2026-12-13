@@ -3,6 +3,13 @@
 {
   time.timeZone = lib.mkForce "Asia/Yekaterinburg";
 
+  # The firmware publishes a TPM2 table but no TPM device ever shows up, so
+  # every boot waits 90 s in the initrd and another 90 s in userspace for
+  # /dev/tpm0 and /dev/tpmrm0. Nothing on this host uses a TPM. Turn both unit
+  # sets off; drop these two lines if a TPM is ever enabled in the firmware.
+  systemd.tpm2.enable = false;
+  boot.initrd.systemd.tpm2.enable = false;
+
   i18n = {
     defaultLocale = lib.mkForce "en_US.UTF-8";
     extraLocales = [ "ru_RU.UTF-8/UTF-8" ];
