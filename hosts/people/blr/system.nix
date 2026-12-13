@@ -11,20 +11,32 @@
   boot.initrd.systemd.tpm2.enable = false;
 
   i18n = {
-    defaultLocale = lib.mkForce "en_US.UTF-8";
-    extraLocales = [ "ru_RU.UTF-8/UTF-8" ];
+    # Russian is the default language: this sets LANG for the session, and
+    # LANG is what GTK, Qt, Cinnamon and most programs read to pick a language.
+    defaultLocale = lib.mkForce "ru_RU.UTF-8";
+    # English stays installed, so LC_ALL=en_US.UTF-8 still works per command.
+    extraLocales = [ "en_US.UTF-8/UTF-8" ];
   };
 
-  # US and RU layouts, toggled with Alt+Shift. Wayland Cinnamon reads its own
-  # gsettings list; the xkb layout is the X11/fallback path.
+  # gettext checks LANGUAGE before LANG. "ru:en" means Russian first, English
+  # as the fallback when a program has no Russian translation.
+  environment.sessionVariables.LANGUAGE = "ru:en";
+
+  # RU first, then US, toggled with Alt+Shift. The gsettings list below is
+  # what the Cinnamon session applies; this xkb layout is what the X server
+  # starts with. Both have to name the layouts in the same order.
   services.xserver.xkb = {
-    layout = "us,ru";
+    layout = "ru,us";
     options = "grp:alt_shift_toggle";
   };
 
+  # Wayland Cinnamon draws a broken pointer on this GPU. X11 hands the cursor
+  # to the X server instead of the compositor. Delete this line to go back.
+  services.displayManager.defaultSession = "cinnamon";
+
   services.desktopManager.cinnamon.extraGSettingsOverrides = ''
     [org.cinnamon.desktop.input-sources]
-    sources=[('xkb', 'us'), ('xkb', 'ru')]
+    sources=[('xkb', 'ru'), ('xkb', 'us')]
     xkb-options=['grp:alt_shift_toggle']
   '';
 

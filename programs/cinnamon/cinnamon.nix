@@ -1,7 +1,7 @@
 { ... }:
 
 {
-  flake.nixosModules.cinnamon = { pkgs, ... }: {
+  flake.nixosModules.cinnamon = { lib, pkgs, ... }: {
     services = {
       # LightDM + XWayland: Cinnamon's module still drives the greeter and the
       # X11 session, and Wayland Cinnamon needs XWayland for legacy apps.
@@ -12,7 +12,7 @@
 
       # Mint 27 defaults are Wayland now; a host can pin the X11 session with
       # services.displayManager.defaultSession = "cinnamon".
-      displayManager.defaultSession = "cinnamon-wayland";
+      displayManager.defaultSession = lib.mkDefault "cinnamon-wayland";
 
       # The Cinnamon mixer and sound applet read PipeWire.
       pipewire = {
