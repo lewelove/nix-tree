@@ -24,6 +24,12 @@
       # Desktop
       cinnamon
       alacritty
+      nvim-gui
+      zen-browser
+      bitwarden
+
+      # Agent
+      pi
 
       # Network
       v2raya
