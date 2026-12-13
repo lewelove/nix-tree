@@ -25,6 +25,9 @@
       cinnamon
       alacritty
 
+      # Network
+      v2raya
+
       # Admin
       git
       btop
