@@ -1,6 +1,26 @@
 { id, lib, ... }:
 
 {
+  time.timeZone = lib.mkForce "Asia/Yekaterinburg";
+
+  i18n = {
+    defaultLocale = lib.mkForce "en_US.UTF-8";
+    extraLocales = [ "ru_RU.UTF-8" ];
+  };
+
+  # US and RU layouts, toggled with Alt+Shift. Wayland Cinnamon reads its own
+  # gsettings list; the xkb layout is the X11/fallback path.
+  services.xserver.xkb = {
+    layout = "us,ru";
+    options = "grp:alt_shift_toggle";
+  };
+
+  services.desktopManager.cinnamon.extraGSettingsOverrides = ''
+    [org.cinnamon.desktop.input-sources]
+    sources=[('xkb', 'us'), ('xkb', 'ru')]
+    xkb-options=['grp:alt_shift_toggle']
+  '';
+
   security.sudo.wheelNeedsPassword = true;
 
   services.openssh = {

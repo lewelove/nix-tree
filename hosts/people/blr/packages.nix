@@ -6,6 +6,7 @@
     # file-roller and gnome-calculator; LibreOffice is added after the first
     # boot, once /nix lives on the disk.
     firefox
+    libreoffice
 
     fastfetch
     tmux

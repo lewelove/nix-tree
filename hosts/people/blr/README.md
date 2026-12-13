@@ -32,10 +32,8 @@ run `passwd` after the first boot. Root login is SSH-key only.
 ## Open items
 
 - WiFi credentials are set in the NetworkManager applet after the first boot.
-- LibreOffice is added with `nrs` if the host needs office documents.
-- Locale, keyboard layouts and timezone are still the repo defaults
-  (`en_US`, `us`, `Europe/Moscow`).
-- Printer/scanner: not configured.
+- Locale `en_US` + `ru_RU`, keyboard `us,ru` (Alt+Shift), timezone UTC+5.
+- LibreOffice is installed; no printer/scanner.
 - `dotfiles` must be cloned to `/home/lewelove/dotfiles` and this repo to
   `/home/lewelove/nix-tree`; `nrs`/`nrb` depend on both paths.
 - This host has no sops age key yet, so the `secrets` module is not imported.
