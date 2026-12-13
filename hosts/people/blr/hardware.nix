@@ -1,5 +1,3 @@
-# HP 255 G5, AMD A6-7310 (Carrizo-L), Radeon R4, 8 GiB DDR3, 500 GB HDD,
-# Intel 3165 WiFi, 1366x768 eDP panel.
 { config, lib, modulesPath, ... }:
 
 {
@@ -33,8 +31,7 @@
       "vfat"
     ];
 
-    # 6.7 GiB of RAM and no swap: a tmpfs /tmp is RAM pressure for no reason on
-    # a 465 GiB disk.
+    # No swap on this host: a tmpfs /tmp would only add RAM pressure.
     tmp = {
       useTmpfs = false;
       cleanOnBoot = true;
@@ -60,8 +57,7 @@
     bluetooth.enable = true;
   };
 
-  # 8 GiB installed, 6.7 GiB visible to the OS (the APU takes its carve-out) and
-  # no swap partition, so zram is the swap.
+  # No swap partition: zram is the swap.
   zramSwap = {
     enable = true;
     memoryPercent = 100;
@@ -69,8 +65,6 @@
 
   powerManagement = {
     enable = true;
-    # AMD A6-7310 (Carrizo-L) has no CPPC, so there is no amd_pstate; schedutil
-    # keeps the 1.0-2.0 GHz steps responsive without pinning the clock.
     cpuFreqGovernor = "schedutil";
   };
 

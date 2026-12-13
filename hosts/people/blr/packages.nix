@@ -2,9 +2,9 @@
 
 {
   environment.systemPackages = with pkgs; [
-    # Her apps. The Cinnamon app set already brings Nemo, xed, pix, xreader,
-    # celluloid, file-roller and gnome-calculator; LibreOffice is added after
-    # the first boot, once /nix lives on the disk.
+    # The Cinnamon app set already brings Nemo, xed, pix, xreader, celluloid,
+    # file-roller and gnome-calculator; LibreOffice is added after the first
+    # boot, once /nix lives on the disk.
     firefox
 
     fastfetch

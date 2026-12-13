@@ -14,8 +14,7 @@
       # services.displayManager.defaultSession = "cinnamon".
       displayManager.defaultSession = "cinnamon-wayland";
 
-      # The Cinnamon mixer and sound applet read PipeWire; no other module in
-      # this repo enables it, so the consumer's module does it here.
+      # The Cinnamon mixer and sound applet read PipeWire.
       pipewire = {
         enable = true;
         alsa.enable = true;
@@ -31,7 +30,7 @@
       gucharmap
     ];
 
-    # Mint look, cheap animations for the Radeon R4 at 1366x768.
+    # Mint look with cheap window effects.
     services.desktopManager.cinnamon.extraGSettingsOverrides = ''
       [org.cinnamon]
       favorite-apps=['firefox.desktop', 'nemo.desktop', 'pix.desktop', 'xreader.desktop']

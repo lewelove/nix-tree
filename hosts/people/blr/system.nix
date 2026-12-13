@@ -13,9 +13,8 @@
     };
   };
 
-  # She boots to her desktop like Windows did: no login screen on a machine
-  # that never leaves the house. The password remains for sudo and the lock
-  # screen; set a real one with `passwd` before handing the laptop over.
+  # Single-user host: boot straight to the desktop. The password remains for
+  # sudo and the lock screen; replace the initial one after the first boot.
   services.displayManager.autoLogin = {
     enable = true;
     user = id.user;
