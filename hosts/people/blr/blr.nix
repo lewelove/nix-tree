@@ -33,9 +33,11 @@
       chromium
       chromium-default
       alacritty
+      kitty
       nvim-gui
       zen-browser
       bitwarden
+      datamile
 
       # Agent
       pi
