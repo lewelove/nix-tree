@@ -19,7 +19,7 @@
     in
     {
       chromium.instances.default = {
-        proxy = "socks5://127.0.0.1:20170";
+        # proxy = "socks5://127.0.0.1:20170";
 
         extensions = [
           extensions.ublock-origin
