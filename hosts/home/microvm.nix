@@ -5,7 +5,7 @@
     inputs.microvm.nixosModules.host
   ];
 
-  networking.firewall.allowedTCPPorts = [ 2223 ];
+  networking.firewall.allowedTCPPorts = [ 2223 6767 ];
 
   systemd.tmpfiles.rules = [
     "d /home/${id.user}/virtual/box 0755 ${id.user} users -"
