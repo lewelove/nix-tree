@@ -23,6 +23,11 @@
       home-manager
       secrets
 
+      # Shell
+      fish
+      starship
+      devenv
+
       # Desktop
       cinnamon
       chromium
