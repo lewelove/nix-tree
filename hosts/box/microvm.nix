@@ -123,6 +123,12 @@ in
         host.port = 2223;
         guest.port = 22;
       }
+      {
+        from = "host";
+        host.address = "192.168.1.101";
+        host.port = 6767;
+        guest.port = 6767;
+      }
     ];
   };
 }

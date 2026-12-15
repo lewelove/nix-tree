@@ -21,6 +21,7 @@
       home-manager
 
       pi
+      paseo
       fish
       starship
       direnv
