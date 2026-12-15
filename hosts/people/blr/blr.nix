@@ -33,6 +33,7 @@
 
       # Agent
       pi
+      paseo
 
       # Network
       v2raya
