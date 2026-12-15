@@ -39,6 +39,11 @@
       bitwarden
       datamile
 
+      # Music
+      mpd
+      rmpc
+      listenbrainz
+
       # Agent
       pi
       paseo

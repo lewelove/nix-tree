@@ -31,13 +31,6 @@
         '';
       };
 
-      webApps.listenbrainz = {
-        name = "Listenbrainz";
-        url = "https://listenbrainz.org";
-        icon = "listenbrainz";
-        browser = "chromium";
-      };
-
       hm = { osConfig, ... }: {
         systemd.user.services.listenbrainz-mpd-90-no4m = {
           Unit = {

@@ -112,6 +112,7 @@
       mpd
       rmpc
       listenbrainz
+      listenbrainz-web-app
       mympd
       mympd-web-app
 

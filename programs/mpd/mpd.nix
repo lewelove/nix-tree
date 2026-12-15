@@ -2,10 +2,12 @@
 
 {
   flake.nixosModules.mpd = { ... }: {
-    hm = { config, ... }: {
+    hm = { config, lib, ... }: {
       services.mpd = {
         enable = true;
-        musicDirectory = "/run/media/${config.home.username}/1000xhome/backup-everything/FB2K/Library Historyfied!";
+        # The library sits on a disk, and the disk path differs per host. A host
+        # sets its own path; this one is the default.
+        musicDirectory = lib.mkDefault "/run/media/${config.home.username}/1000xhome/backup-everything/FB2K/Library Historyfied!";
         dbFile = "${config.home.homeDirectory}/.config/mpd/database";
         dataDir = "${config.home.homeDirectory}/.config/mpd";
         playlistDirectory = "${config.home.homeDirectory}/.config/mpd/playlists";
