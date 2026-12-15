@@ -21,6 +21,7 @@
       system
       cli-utils
       home-manager
+      secrets
 
       # Desktop
       cinnamon
