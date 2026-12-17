@@ -66,6 +66,10 @@
   powerManagement = {
     enable = true;
     cpuFreqGovernor = "schedutil";
+    cpufreq = {
+      min = 1400000;
+      max = 2000000;
+    };
   };
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
