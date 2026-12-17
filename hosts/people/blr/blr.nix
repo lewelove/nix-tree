@@ -39,6 +39,7 @@
       zen-browser
       bitwarden
       datamile
+      ayugram
 
       # Music
       mpd
