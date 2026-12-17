@@ -17,7 +17,6 @@
       webApps.mpv-wiki = {
         name = "Mpv Wiki";
         url = "https://mpv.io/manual/stable/";
-        browser = "chromium";
       };
 
       hm.file.".config/mpv" = dotfiles.link ".config/mpv";

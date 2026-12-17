@@ -80,11 +80,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797533834,
-        "narHash": "sha256-+JeZR+vHkhWQNhcwa7dHATNNmhhl3l57BU4VIi8Zm78=",
+        "lastModified": 1797535515,
+        "narHash": "sha256-msYAcWw/j9vfjyzkPli/c4eIoJLZLKwQKS+wmBaRf/s=",
         "owner": "lewelove",
         "repo": "librewolf-flake",
-        "rev": "00d1fa40ee19d141b921866770252c0765fdb092",
+        "rev": "49c0ab74c08ff0c039096f150b5f788045228cb1",
         "type": "github"
       },
       "original": {

@@ -46,7 +46,6 @@
     webApps.hyprland-wiki = {
       name = "Hyprland Wiki";
       url = "https://wiki.hypr.land";
-      browser = "chromium";
     };
 
     hm.file.".config/hypr" = dotfiles.link ".config/hypr";

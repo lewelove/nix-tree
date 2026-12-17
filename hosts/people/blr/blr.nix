@@ -14,6 +14,7 @@
       ./disko.nix
       ./packages.nix
       ./home-manager.nix
+      ./web-apps.nix
     ] ++ (with self.nixosModules; [
       # Core
       id
@@ -27,11 +28,13 @@
       fish
       starship
       devenv
+      web-apps
 
       # Desktop
       cinnamon
       chromium
       chromium-default
+      chromium-lan
       librewolf
       alacritty
       kitty
@@ -39,6 +42,7 @@
       zen-browser
       bitwarden
       datamile
+      datamile-web-app
       ayugram
 
       # Music
@@ -52,6 +56,7 @@
 
       # Network
       v2raya
+      v2raya-web-app
 
       # Admin
       git

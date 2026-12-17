@@ -1,11 +1,11 @@
 { ... }:
 
 {
-  flake.nixosModules.slskd-web-app = { ... }: {
+  flake.nixosModules.slskd-web-app = { config, ... }: {
     webApps.slskd = {
       name = "Soulseek";
       url = "http://192.168.1.100:5030";
-      browser = "chromium-lan";
+      instance = config.chromium.instances.lan.package;
     };
   };
 }

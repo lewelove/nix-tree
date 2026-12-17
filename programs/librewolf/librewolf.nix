@@ -20,6 +20,20 @@
             })
           ];
         };
+
+        # Local web apps: own profile, no extra extensions, no browser chrome.
+        # Calls forward to the running process so several apps share it.
+        instances.local = {
+          desktopEntry = false;
+          forward = true;
+          userChrome = ''
+            #navigator-toolbox,
+            #sidebar-box,
+            #sidebar-main {
+              visibility: collapse !important;
+            }
+          '';
+        };
       };
     };
 }

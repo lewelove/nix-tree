@@ -1,7 +1,7 @@
 { ... }:
 
 {
-  flake.nixosModules.syncthing-web-app = { ... }:
+  flake.nixosModules.syncthing-web-app = { config, ... }:
     let
       homeName = "Syncthing (Home)";
       homeDomain = "syncthing.localhost";
@@ -37,14 +37,14 @@
         name = homeName;
         url = "http://${homeDomain}";
         icon = "syncthing";
-        browser = "chromium-lan";
+        instance = config.chromium.instances.lan.package;
       };
 
       webApps.syncthing-lab = {
         name = labName;
         url = "http://${labDomain}";
         icon = "syncthing";
-        browser = "chromium-lan";
+        instance = config.chromium.instances.lan.package;
       };
 
     };
