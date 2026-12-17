@@ -6,10 +6,8 @@
       ublockOrigin = self.lib.ublockOrigin {
         inherit pkgs lib;
 
-        filters = (inputs.ungoogled.lib.mkExtensions {
-          inherit pkgs lib;
-          settings.ublock-origin = import ../ublock-origin/_settings.nix;
-        }).ublock-origin.filters;
+        browser = "firefox";
+        settings = import ../ublock-origin/_settings.nix;
       };
     in {
       imports = [ inputs.zen-browser.homeModules.beta ];
@@ -17,7 +15,7 @@
       programs.zen-browser = {
         enable = true;
 
-        policies = ublockOrigin.policies.zen;
+        policies = ublockOrigin.policy;
 
         profiles.default.presets.betterfox.enable = true;
         profiles.default.presets.arkenfox.enable = true;

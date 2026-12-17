@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ inputs, self, ... }:
 
 {
   # The browser every host gets: the proxy and our three extensions. blr reaches
@@ -9,12 +9,14 @@
       extensions = inputs.ungoogled.lib.mkExtensions {
         inherit pkgs lib;
 
-        settings = {
-          ublock-origin = import ../../ublock-origin/_settings.nix;
-          sponsorblock = {
-            alreadyInstalled = true;
-          };
-        };
+        settings.sponsorblock.alreadyInstalled = true;
+      };
+
+      ublock-origin = self.lib.ublockOrigin {
+        inherit pkgs lib;
+
+        browser = "chromium";
+        settings = import ../../ublock-origin/_settings.nix;
       };
     in
     {
@@ -22,7 +24,7 @@
         # proxy = "socks5://127.0.0.1:20170";
 
         extensions = [
-          extensions.ublock-origin
+          ublock-origin
           extensions.sponsorblock
           extensions.youtube-theater
         ];
