@@ -17,44 +17,40 @@
     {
       environment.systemPackages = [ pkgs.bun datamile-cmd ];
 
-      systemd.services.datamile-server = {
-        description = "Datamile backend server";
-        wantedBy = [ "multi-user.target" ];
-        after = [ "network.target" ];
-
-        environment.HOME = "/home/${id.user}";
-
-        serviceConfig = {
-          Type = "simple";
-          User = id.user;
-          Group = "users";
-          WorkingDirectory = "/home/${id.user}";
-          ExecStart = "${datamile-cmd}/bin/datamile server";
-          Restart = "on-failure";
-          RestartSec = 5;
+      # The units are user units, so they get the session PATH the terminal
+      # has. A host with no login session needs linger to start the user
+      # manager at boot; box sets it.
+      hm = {
+        systemd.user.services.datamile-server = {
+          Unit = {
+            Description = "Datamile backend server";
+          };
+          Service = {
+            Type = "simple";
+            WorkingDirectory = "/home/${id.user}";
+            ExecStart = "${datamile-cmd}/bin/datamile server";
+            Restart = "on-failure";
+            RestartSec = "5s";
+          };
+          Install.WantedBy = [ "default.target" ];
         };
-      };
 
-      systemd.services.datamile-interface = {
-        description = "Datamile web interface";
-        wantedBy = [ "multi-user.target" ];
-        after = [ "network.target" "datamile-server.service" ];
-
-        # The interface config runs bun through d.system, so bun must be on PATH.
-        path = [ pkgs.bun ];
-        environment.HOME = "/home/${id.user}";
-
-        serviceConfig = {
-          Type = "simple";
-          User = id.user;
-          Group = "users";
-          WorkingDirectory = "/home/${id.user}";
-          ExecStart = "${datamile-cmd}/bin/datamile interface";
-          Restart = "on-failure";
-          RestartSec = 5;
+        systemd.user.services.datamile-interface = {
+          Unit = {
+            Description = "Datamile web interface";
+            After = [ "datamile-server.service" ];
+          };
+          Service = {
+            Type = "simple";
+            WorkingDirectory = "/home/${id.user}";
+            ExecStart = "${datamile-cmd}/bin/datamile interface";
+            Restart = "on-failure";
+            RestartSec = "5s";
+          };
+          Install.WantedBy = [ "default.target" ];
         };
-      };
 
-      hm.file.".config/datamile" = dotfiles.link ".config/datamile/new";
+        file.".config/datamile" = dotfiles.link ".config/datamile/new";
+      };
     };
 }

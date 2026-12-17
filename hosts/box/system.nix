@@ -1,6 +1,10 @@
 { id, ... }:
 
 {
+  # Box has no login session, so the user manager needs linger to start the
+  # datamile user services at boot.
+  users.users.${id.user}.linger = true;
+
   nix.extraOptions = ''
     !include /home/${id.user}/.config/nix/nix.conf
   '';
