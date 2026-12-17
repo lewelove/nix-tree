@@ -27,10 +27,23 @@
           desktopEntry = false;
           forward = true;
           userChrome = ''
-            #navigator-toolbox,
+            /* Hide tabs, nav bar, bookmarks, menubar and sidebar. Keep
+               #TabsToolbar itself, because its buttonbox holds the window
+               minimize, maximize and close buttons. */
+            #TabsToolbar-customization-target,
+            #new-tab-button,
+            #alltabs-button,
+            #toolbar-menubar,
+            #nav-bar,
+            #PersonalToolbar,
             #sidebar-box,
             #sidebar-main {
               visibility: collapse !important;
+            }
+
+            /* The empty toolbar is the drag area for the window. */
+            #TabsToolbar {
+              -moz-window-dragging: drag;
             }
           '';
         };
