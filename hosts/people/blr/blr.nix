@@ -32,6 +32,7 @@
       cinnamon
       chromium
       chromium-default
+      librewolf
       alacritty
       kitty
       nvim-gui
