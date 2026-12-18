@@ -38,6 +38,23 @@
     [org.cinnamon.desktop.input-sources]
     sources=[('xkb', 'ru'), ('xkb', 'us')]
     xkb-options=['grp:alt_shift_toggle']
+
+    # No lock screen and no blanking on idle: the session idle timer stays off,
+    # so the screensaver never starts on its own.
+    [org.cinnamon.desktop.session]
+    idle-delay=0
+
+    [org.cinnamon.desktop.screensaver]
+    idle-activation-enabled=false
+    lock-enabled=false
+
+    # No screen dim, no lock after resume. Lid close stays suspend.
+    [org.cinnamon.settings-daemon.plugins.power]
+    idle-dim-ac=false
+    idle-dim-battery=false
+    lock-on-suspend=false
+    sleep-inactive-ac-type='nothing'
+    sleep-inactive-battery-type='nothing'
   '';
 
   security.sudo.wheelNeedsPassword = true;
