@@ -28,6 +28,7 @@
       fish
       starship
       devenv
+      python
       web-apps
 
       # Desktop

@@ -67,7 +67,7 @@
     enable = true;
     cpuFreqGovernor = "schedutil";
     cpufreq = {
-      min = 2000000;
+      min = 1800000;
       max = 2000000;
     };
   };
