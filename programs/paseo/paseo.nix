@@ -7,8 +7,11 @@
       wantedBy = [ "multi-user.target" ];
       after = [ "network.target" ];
 
-      # The daemon runs pi and the commands pi uses.
-      path = with pkgs; [ bash git pi-coding-agent procps ];
+      # No package PATH here. A login shell reads /etc/profile, which gives
+      # the daemon the same PATH as a terminal session. That PATH has the
+      # NixOS profiles and wrappers, so pi and the speech worker can run
+      # tools such as tar and the user's own CLIs.
+      enableDefaultPath = false;
 
       environment = {
         PASEO_HOME = "/home/${id.user}/.paseo";
@@ -21,7 +24,7 @@
         Type = "simple";
         User = id.user;
         Group = "users";
-        ExecStart = "${pkgs.paseo}/bin/paseo-server";
+        ExecStart = "${pkgs.bash}/bin/bash -lc 'exec ${pkgs.paseo}/bin/paseo-server'";
         Restart = "on-failure";
         RestartSec = 5;
         KillSignal = "SIGTERM";
