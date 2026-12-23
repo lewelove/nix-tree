@@ -67,6 +67,9 @@
         };
 
         "org/cinnamon/desktop/keybindings" = {
+          # Cinnamon binds Super+L to its Looking Glass tool by default. Clear
+          # that binding so Super+L reaches the MPD custom binding below.
+          looking-glass-keybinding = [ ];
           custom-list = [ "custom0" "custom1" "custom2" ];
         };
         "org/cinnamon/desktop/keybindings/custom-keybindings/custom0" = {
