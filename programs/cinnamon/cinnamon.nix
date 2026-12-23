@@ -54,8 +54,18 @@
     # override cannot fill a custom keybinding: the custom-keybinding schema
     # has no fixed path, and in an override file the colon means a per-desktop
     # value, not a schema path.
-    hm = { ... }: {
+    # This is a home-manager module, so its `lib` has the gvariant helpers.
+    hm = { lib, ... }: {
       dconf.settings = {
+        # Same key repeat as the Hyprland config: 200 ms delay and 42 keys per
+        # second. Cinnamon stores the gap between keys in milliseconds, so
+        # 1000 / 42 gives 24 ms. The schema type is unsigned, so each number
+        # needs mkUint32.
+        "org/cinnamon/desktop/peripherals/keyboard" = {
+          delay = lib.hm.gvariant.mkUint32 200;
+          repeat-interval = lib.hm.gvariant.mkUint32 24;
+        };
+
         "org/cinnamon/desktop/keybindings" = {
           custom-list = [ "custom0" "custom1" "custom2" ];
         };
