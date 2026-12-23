@@ -43,6 +43,7 @@
       zen-browser
       bitwarden
       datamile
+      datamile-service
       datamile-web-app
       ayugram
 
