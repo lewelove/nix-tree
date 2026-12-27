@@ -1,6 +1,7 @@
 keys:
   - &user_lewelove age1fsyj8whkph3xdvadrk0jycnkfwd70shah5sxksh59qcefthp648sks0djm
   - &host_lab age1288u3z7scjue5yxvsnyztn72zlg6qvxtg2sn58qsu70t5c5z0sfs7d4kym
+  - &host_disk age1vszcqh4k0wvvtqs0zvpdpxuf3nztnju8wyck5j6qrc22w9k6mf3sffz6uh
   - &host_home age1tel3ptdn9mpvluw65ulh99n50pyad7y65xyvun6c3sfjl7tzr9esks2wfp
   - &host_blr age1vmpxeevpcegjrw7z4tkczflnxj3m7g5e68x3w325x369zewa3f4q2tpuh5
 
@@ -10,6 +11,7 @@ creation_rules:
       - age:
           - *user_lewelove
           - *host_lab
+          - *host_disk
           - *host_home
           - *host_blr
 
