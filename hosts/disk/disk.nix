@@ -76,6 +76,7 @@
       bitwarden
       mpv
       rmpc
+      imv
 
       hyprland
       pi
