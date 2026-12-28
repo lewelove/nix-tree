@@ -50,7 +50,7 @@
           Install.WantedBy = [ "default.target" ];
         };
 
-        file.".config/datamile" = dotfiles.link ".config/datamile/new";
+        file.".config/datamile" = dotfiles.link ".config/datamile";
       };
     };
 }
