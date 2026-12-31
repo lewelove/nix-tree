@@ -56,7 +56,9 @@
     inputs.flake-parts.lib.mkFlake { inherit inputs; } {
       systems = [ "x86_64-linux" ];
 
-      imports = (map inputs.import-tree [
+      imports = (map (inputs.import-tree.filterNot (path:
+        inputs.nixpkgs.lib.hasInfix "show-desktop/devenv.nix" (toString path)
+      )) [
         ./core
         ./features
         ./programs

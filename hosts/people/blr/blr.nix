@@ -33,6 +33,7 @@
 
       # Desktop
       cosmic
+      cosmic-show-desktop
       chromium
       chromium-default
       chromium-lan

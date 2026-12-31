@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Show Desktop
+Comment=Minimize all windows on the current workspace
+Type=Application
+Exec=cosmic-show-desktop
+Terminal=false
+NoDisplay=true
+Categories=COSMIC;
+Keywords=COSMIC;Applet;Show Desktop;Minimize;
+X-CosmicApplet=true
+X-HostWaylandDisplay=true
