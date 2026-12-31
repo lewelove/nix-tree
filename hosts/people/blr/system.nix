@@ -67,6 +67,14 @@
   # autoLogin on and a zero autoLogin.timeout, which is the default.
   services.xserver.displayManager.lightdm.greeter.enable = false;
 
+  # The 2 TB external disk, mounted by UUID. nofail keeps boot working when
+  # the disk is unplugged.
+  fileSystems."/run/media/${id.user}/x2000" = {
+    device = "/dev/disk/by-uuid/e2873f44-a0b2-4c05-9e8a-d14e9cade796";
+    fsType = "btrfs";
+    options = [ "nofail" "compress=zstd" "noatime" "x-gvfs-show" ];
+  };
+
   users.users.${id.user} = {
     initialPassword = "blr";
   };
