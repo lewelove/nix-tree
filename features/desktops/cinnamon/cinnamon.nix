@@ -10,9 +10,10 @@
       desktopManager.cinnamon.enable = true;
       cinnamon.apps.enable = true;
 
-      # Mint 27 defaults are Wayland now; a host can pin the X11 session with
-      # services.displayManager.defaultSession = "cinnamon".
-      displayManager.defaultSession = lib.mkDefault "cinnamon-wayland";
+      # Wayland Cinnamon draws a broken pointer on the blr GPU. X11 hands the
+      # cursor to the X server instead of the compositor. A host with a GPU
+      # that works under Wayland can pin "cinnamon-wayland" instead.
+      displayManager.defaultSession = lib.mkDefault "cinnamon";
 
       # The Cinnamon mixer and sound applet read PipeWire.
       pipewire = {
@@ -22,6 +23,17 @@
       };
     };
 
+    # Clipboard access for scripts, the X11 counterpart of wl-clipboard.
+    # Cinnamon already copies and pastes between apps without it.
+    #
+    # Display saturation for the AMD panel. The tool writes the color matrix
+    # of the X11 output, so it works in the X11 session only. A Wayland
+    # compositor keeps that matrix to itself.
+    environment.systemPackages = with pkgs; [
+      xclip
+      vibrantlinux
+    ];
+
     # Trim the Mint app set this desktop pulls in.
     environment.cinnamon.excludePackages = with pkgs; [
       bulky
@@ -30,7 +42,9 @@
       gucharmap
     ];
 
-    # Mint look with cheap window effects.
+    # Mint look with cheap window effects, plus the blr keyboard and idle
+    # settings. The idle timer stays off, so the screensaver never starts on
+    # its own. Lid close stays suspend.
     services.desktopManager.cinnamon.extraGSettingsOverrides = ''
       [org.cinnamon]
       favorite-apps=['firefox.desktop', 'nemo.desktop', 'pix.desktop', 'xreader.desktop']
@@ -42,6 +56,27 @@
 
       [org.cinnamon.desktop.interface]
       font-name='Ubuntu 11'
+
+      [org.cinnamon.desktop.input-sources]
+      sources=[('xkb', 'ru'), ('xkb', 'us')]
+      xkb-options=['grp:alt_shift_toggle']
+
+      # No lock screen and no blanking on idle: the session idle timer stays off,
+      # so the screensaver never starts on its own.
+      [org.cinnamon.desktop.session]
+      idle-delay=0
+
+      [org.cinnamon.desktop.screensaver]
+      idle-activation-enabled=false
+      lock-enabled=false
+
+      # No screen dim, no lock after resume.
+      [org.cinnamon.settings-daemon.plugins.power]
+      idle-dim-ac=false
+      idle-dim-battery=false
+      lock-on-suspend=false
+      sleep-inactive-ac-type='nothing'
+      sleep-inactive-battery-type='nothing'
     '';
 
     # Page Up and Page Down change the volume of the default sink with wpctl,
@@ -89,12 +124,5 @@
         };
       };
     };
-
-    fonts.packages = with pkgs; [
-      noto-fonts-color-emoji
-      # Alacritty's config names this font explicitly.
-      commit-mono
-      nerd-fonts.commit-mono
-    ];
   };
 }
