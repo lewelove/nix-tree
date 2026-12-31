@@ -1,4 +1,4 @@
-{ id, lib, ... }:
+{ id, lib, pkgs, ... }:
 
 {
   time.timeZone = lib.mkForce "Asia/Yekaterinburg";
@@ -12,7 +12,7 @@
 
   i18n = {
     # Russian is the default language: this sets LANG for the session, and
-    # LANG is what GTK, Qt, Cinnamon and most programs read to pick a language.
+    # LANG is what GTK, Qt and most programs read to pick a language.
     defaultLocale = lib.mkForce "ru_RU.UTF-8";
     # English stays installed, so LC_ALL=en_US.UTF-8 still works per command.
     extraLocales = [ "en_US.UTF-8/UTF-8" ];
@@ -22,40 +22,27 @@
   # as the fallback when a program has no Russian translation.
   environment.sessionVariables.LANGUAGE = "ru:en";
 
-  # RU first, then US, toggled with Alt+Shift. The gsettings list below is
-  # what the Cinnamon session applies; this xkb layout is what the X server
-  # starts with. Both have to name the layouts in the same order.
+  # RU first, then US, toggled with Alt+Shift. XWayland starts with this
+  # layout, so X11 programs follow it. COSMIC keeps its own input source list
+  # in COSMIC Settings, so set the same layouts there after the first boot.
   services.xserver.xkb = {
     layout = "ru,us";
     options = "grp:alt_shift_toggle";
   };
 
-  # Wayland Cinnamon draws a broken pointer on this GPU. X11 hands the cursor
-  # to the X server instead of the compositor. Delete this line to go back.
-  services.displayManager.defaultSession = "cinnamon";
+  # MPD writes to the PipeWire output, so this host needs the sound server.
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    pulse.enable = true;
+  };
 
-  services.desktopManager.cinnamon.extraGSettingsOverrides = ''
-    [org.cinnamon.desktop.input-sources]
-    sources=[('xkb', 'ru'), ('xkb', 'us')]
-    xkb-options=['grp:alt_shift_toggle']
-
-    # No lock screen and no blanking on idle: the session idle timer stays off,
-    # so the screensaver never starts on its own.
-    [org.cinnamon.desktop.session]
-    idle-delay=0
-
-    [org.cinnamon.desktop.screensaver]
-    idle-activation-enabled=false
-    lock-enabled=false
-
-    # No screen dim, no lock after resume. Lid close stays suspend.
-    [org.cinnamon.settings-daemon.plugins.power]
-    idle-dim-ac=false
-    idle-dim-battery=false
-    lock-on-suspend=false
-    sleep-inactive-ac-type='nothing'
-    sleep-inactive-battery-type='nothing'
-  '';
+  fonts.packages = with pkgs; [
+    noto-fonts-color-emoji
+    # Alacritty's config names this font explicitly.
+    commit-mono
+    nerd-fonts.commit-mono
+  ];
 
   security.sudo.wheelNeedsPassword = true;
 
@@ -75,6 +62,10 @@
     enable = true;
     user = id.user;
   };
+
+  # No login screen: LightDM starts the desktop session at boot. This needs
+  # autoLogin on and a zero autoLogin.timeout, which is the default.
+  services.xserver.displayManager.lightdm.greeter.enable = false;
 
   users.users.${id.user} = {
     initialPassword = "blr";

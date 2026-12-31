@@ -4,13 +4,17 @@ A single-user desktop host, managed remotely.
 
 ## Desktop
 
-Linux Mint's Cinnamon (Cinnamon 6.8 / `muffin` 6.8, the Mint 27 era). Wayland
-is the default session; `cinnamon` (X11) stays selectable in LightDM as a
-fallback. The DE lives in `programs/cinnamon/cinnamon.nix`; this host only
-decides that it wants it.
+COSMIC 1.12, the System76 desktop written in Rust. LightDM auto-login starts
+COSMIC at boot with no login screen. The desktop lives in
+`features/desktops/cosmic/cosmic.nix`; this host only lists `cosmic` in its
+module list.
 
-Cinnamon 6.8 needs a newer nixpkgs than the original pin (which had 6.6), so
-`flake.lock` was bumped for it.
+The Cinnamon bundle (`features/desktops/cinnamon/cinnamon.nix`, with `xclip`
+and `vibrantlinux`) stays in the tree. Change `cosmic` to `cinnamon` in
+`blr.nix` to switch back.
+
+The Cinnamon settings do not carry over. Set the Russian input source and
+Alt+Shift in COSMIC Settings, and set the idle and lock options there too.
 
 ## Disk
 

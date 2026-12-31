@@ -32,7 +32,7 @@
       web-apps
 
       # Desktop
-      cinnamon
+      cosmic
       chromium
       chromium-default
       chromium-lan
